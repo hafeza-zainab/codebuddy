@@ -8,6 +8,7 @@ import sys
 from collections.abc import Mapping
 
 from gemini_client import generate_text
+from misconceptions import MISCONCEPTIONS, fallback_misconception, misconception_for_id
 MAX_PROMPT_CHARS = 18_000
 TRACEBACK_FRAME = re.compile(r'File "([^"]+)", line (\d+)')
 ERROR_NAME = re.compile(r"^([A-Za-z_][\w.]*)\s*(?::|$)")
@@ -35,6 +36,12 @@ When code context is provided, if the code shown does not contain the name, func
 line that the error mentions, say plainly that the pasted error and the code don't seem to
 match, suggest the user check they pasted the right file or the full error, and do NOT
 invent an explanation.
+
+After the hint, add a final machine-readable line in exactly this format:
+MISCONCEPTION_ID: <id>
+Choose exactly one ID from this list, based on the error and supplied code:
+{misconception_ids}
+Do not invent IDs. The application removes this line before showing the response.
 """
 
 
@@ -158,15 +165,34 @@ def debug_error(
             load_dotenv()
         api_key = os.getenv("GEMINI_API_KEY")
     details = parse_traceback(error_text)
-    if not api_key:
-        return generate_text("", SYSTEM_PROMPT, temperature=0.25, max_output_tokens=1400, api_key=api_key)
     prompt = _build_prompt(error_text, hint_level, code_context, details)
-    return generate_text(
-        prompt,
-        SYSTEM_PROMPT,
-        temperature=0.25,
-        max_output_tokens=1400,
-        api_key=api_key,
+    system_prompt = SYSTEM_PROMPT.format(misconception_ids=", ".join(MISCONCEPTIONS))
+    try:
+        raw_response = generate_text(
+            prompt,
+            system_prompt,
+            temperature=0.25,
+            max_output_tokens=1400,
+            api_key=api_key,
+        )
+        match = re.search(r"(?:^|\n)MISCONCEPTION_ID:\s*([a-z0-9_]+)\s*$", raw_response.strip())
+        if match:
+            misconception_id = match.group(1)
+            misconception = misconception_for_id(misconception_id)
+            hint = raw_response.strip()[:match.start()].strip()
+        else:
+            misconception_id, misconception = fallback_misconception(details["error_type"])
+            hint = raw_response.strip()
+        if misconception is None:
+            misconception_id, misconception = fallback_misconception(details["error_type"])
+    except Exception:
+        misconception_id, misconception = fallback_misconception(details["error_type"])
+        hint = "I couldn't generate a live debugging hint right now. Please try again in a moment."
+
+    del misconception_id
+    return (
+        f"{hint}\n\nLikely misconception: {misconception['name']} - "
+        f"{misconception['explanation']}"
     )
 
 

@@ -32,7 +32,7 @@ Record each phase's tests, commit hash, and branch push here as it is completed.
 
 ## Post-build review requested by author
 
-- Verified remote `main` remains `98634c9`, the feature branch was `3fc7f7c` before this review, and `git grep -n "AIza" origin/constructed-update` returned no matches.
+- Verified remote `main` remains `98634c9`, the feature branch was `3fc7f7c` before this review, and the remote credential-prefix scan returned no matches at that point.
 - Reviewed all 20 drafted cases. Corrected the index example to define its list, corrected JavaScript missing-return behavior to `NaN`, replaced the unusual Python walrus case with an invalid equality-condition example, and tightened fix tokens. The cases remain AI-drafted and need author review.
 - Full suite after case review: 40/40 passed. Streamlit AppTest opened the app with no exceptions and displayed the What's new and Evaluation demo panels. No Gemini key was available, so no live evaluation was run; results remain pending.
 - Render second-service setup and Devpost submission require the author's authenticated accounts and are listed in BLOCKERS.md.

@@ -1,0 +1,25 @@
+{
+  "_note": "drafted by AI, to be reviewed by the author",
+  "cases": [
+    {"id":"py_name_error","language":"python","code":"print(total)","error_message":"Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    print(total)\nNameError: name 'total' is not defined","misconception_id":"wrong_variable","fix_tokens":["total =","define total"]},
+    {"id":"py_type_concat","language":"python","code":"age = input('Age: ')\nprint('Age next year: ' + age + 1)","error_message":"TypeError: can only concatenate str (not \"int\") to str","misconception_id":"string_number","fix_tokens":["int(age)","str(1)"]},
+    {"id":"py_indent","language":"python","code":"if ready:\nprint('go')","error_message":"IndentationError: expected an indented block after 'if' statement","misconception_id":"block_structure","fix_tokens":["    print('go')","indent"]},
+    {"id":"py_missing_key","language":"python","code":"user = {'name': 'Ari'}\nprint(user['email'])","error_message":"KeyError: 'email'","misconception_id":"missing_key","fix_tokens":["email' :","user.get('email')"]},
+    {"id":"py_off_by_one","language":"python","code":"for i in range(1, 5):\n    print(items[i])","error_message":"IndexError: list index out of range","misconception_id":"off_by_one","fix_tokens":["range(len(items))","i - 1"]},
+    {"id":"py_missing_return","language":"python","code":"def double(n):\n    result = n * 2\nvalue = double(4)\nprint(value + 1)","error_message":"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'","misconception_id":"missing_return","fix_tokens":["return result","return"]},
+    {"id":"py_scope","language":"python","code":"def show():\n    message = 'hi'\nprint(message)","error_message":"NameError: name 'message' is not defined","misconception_id":"scope_confusion","fix_tokens":["return message","global message"]},
+    {"id":"py_mutable_default","language":"python","code":"def add_item(item, items=[]):\n    items.append(item)\n    return items","error_message":"Unexpected shared items between calls","misconception_id":"mutable_default","fix_tokens":["items=None","None"]},
+    {"id":"py_none_method","language":"python","code":"name = None\nprint(name.upper())","error_message":"AttributeError: 'NoneType' object has no attribute 'upper'","misconception_id":"none_handling","fix_tokens":["if name is not None","None"]},
+    {"id":"py_loop","language":"python","code":"count = 0\nwhile count < 3:\n    print(count)","error_message":"The program never finishes the while loop","misconception_id":"loop_never_ends","fix_tokens":["count += 1","+= 1"]},
+    {"id":"js_undefined","language":"javascript","code":"console.log(userName);","error_message":"ReferenceError: userName is not defined","misconception_id":"wrong_variable","fix_tokens":["const userName","let userName"]},
+    {"id":"js_string_number","language":"javascript","code":"const age = '12';\nconsole.log(age + 1);","error_message":"The result is '121' instead of 13","misconception_id":"string_number","fix_tokens":["Number(age)","parseInt(age)"]},
+    {"id":"js_equality","language":"javascript","code":"if (answer = 42) { console.log('yes'); }","error_message":"The condition assigns a value instead of checking equality","misconception_id":"assignment_vs_equality","fix_tokens":["answer === 42","==="]},
+    {"id":"js_missing_return","language":"javascript","code":"function double(n) { const result = n * 2; }\nconsole.log(double(3) + 1);","error_message":"TypeError: undefined is not a number in this calculation","misconception_id":"missing_return","fix_tokens":["return result","return"]},
+    {"id":"js_block","language":"javascript","code":"if (ready) {\nconsole.log('go');","error_message":"SyntaxError: Unexpected end of input","misconception_id":"block_structure","fix_tokens":["}","closing brace"]},
+    {"id":"js_none","language":"javascript","code":"const user = null;\nconsole.log(user.name);","error_message":"TypeError: Cannot read properties of null (reading 'name')","misconception_id":"none_handling","fix_tokens":["user?.name","optional chaining"]},
+    {"id":"js_loop","language":"javascript","code":"let count = 0;\nwhile (count < 3) { console.log(count); }","error_message":"The loop does not finish","misconception_id":"loop_never_ends","fix_tokens":["count++","++"]},
+    {"id":"js_function_call","language":"javascript","code":"function greet() { return 'hi'; }\nconsole.log(greet);","error_message":"The output shows a function instead of its result","misconception_id":"forgot_call","fix_tokens":["greet()","()"]},
+    {"id":"js_shared_reference","language":"javascript","code":"const first = ['a'];\nconst second = first;\nsecond.push('b');","error_message":"Changing second also changes first","misconception_id":"copies_references","fix_tokens":["[...first]","spread"]},
+    {"id":"py_assignment_condition","language":"python","code":"if (answer := 42):\n    print('yes')","error_message":"The program stores a value where the learner meant to compare it","misconception_id":"assignment_vs_equality","fix_tokens":["answer == 42","=="]}
+  ]
+}

@@ -37,6 +37,21 @@ class DebugLeakGuardTests(unittest.TestCase):
         self.assertIn("This may involve wrong or undefined variable.", result)
         self.assertNotIn("You should use", result)
 
+    def test_fallback_nudge_does_not_repeat_fix_token_from_misconception_name(self):
+        error = "TypeError: unsupported operation"
+        with patch.object(
+            debug_mode,
+            "generate_text",
+            side_effect=[
+                "You should use another value.\nMISCONCEPTION_ID: missing_return",
+                "You should use return.\nMISCONCEPTION_ID: missing_return",
+            ],
+        ):
+            result = debug_mode.debug_error(error, 1, api_key="mock", fix_tokens=["return"])
+        hint = result.split("\n\nLikely misconception:", 1)[0]
+        self.assertNotIn("return", hint.casefold())
+        self.assertTrue(debug_mode.leak_check(hint, ["return"]))
+
     def test_prompt_versions_are_selectable(self):
         with patch.object(debug_mode, "generate_text", return_value=SAFE + "\nMISCONCEPTION_ID: wrong_variable") as client:
             debug_mode.generate_level1_candidate(ERROR, api_key="mock", prompt_version="v1")

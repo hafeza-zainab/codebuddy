@@ -116,6 +116,21 @@ def _request_debug_response(
     return _split_model_response(raw, details["error_type"])
 
 
+def _safe_misconception_nudge(misconception: Mapping, fix_tokens: object) -> str:
+    """Build a short fallback nudge while removing known solution tokens."""
+    concept = str(misconception["name"]).lower()
+    if isinstance(fix_tokens, (tuple, list, set)):
+        for token in fix_tokens:
+            if isinstance(token, str) and token.strip():
+                concept = re.sub(re.escape(token.strip()), "this idea", concept, flags=re.IGNORECASE)
+    candidate = f"This may involve {concept}. What clue in the error helps identify the kind of problem?"
+    if not leak_check(candidate, fix_tokens):
+        candidate = f"What clue in the error points toward the {concept} idea?"
+    if not leak_check(candidate, fix_tokens):
+        candidate = "What detail gives you a clue about the underlying idea?"
+    return candidate
+
+
 def generate_level1_candidate(
     error_text: str,
     code_context: object = None,
@@ -264,7 +279,7 @@ def debug_error(
                 classification_id = retry_id
             misconception = retry_misconception
             if not leak_check(hint, fix_tokens):
-                hint = "This may involve " + misconception["name"].lower() + ". What clue in the error helps you identify the kind of problem?"
+                hint = _safe_misconception_nudge(misconception, fix_tokens)
                 classification_id, misconception = fallback_misconception(details["error_type"])
         elif hint_level == 1 and not classification_id:
             classification_id, misconception = fallback_misconception(details["error_type"])

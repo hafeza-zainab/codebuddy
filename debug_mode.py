@@ -8,12 +8,13 @@ import sys
 from collections.abc import Mapping
 
 from gemini_client import generate_text
+from leak_guard import leak_check
 from misconceptions import MISCONCEPTIONS, fallback_misconception, misconception_for_id
 MAX_PROMPT_CHARS = 18_000
 TRACEBACK_FRAME = re.compile(r'File "([^"]+)", line (\d+)')
 ERROR_NAME = re.compile(r"^([A-Za-z_][\w.]*)\s*(?::|$)")
 
-SYSTEM_PROMPT = """You are a patient debugging tutor for people who are new to programming.
+SYSTEM_PROMPT_V1 = """You are a patient debugging tutor for people who are new to programming.
 Explain causes in plain beginner language, and explain any technical term you need to use.
 Do not begin with a greeting or an introduction. Start directly with the helpful content.
 Follow the requested hint level exactly. Never skip levels or include a higher-level answer
@@ -36,13 +37,99 @@ When code context is provided, if the code shown does not contain the name, func
 line that the error mentions, say plainly that the pasted error and the code don't seem to
 match, suggest the user check they pasted the right file or the full error, and do NOT
 invent an explanation.
-
-After the hint, add a final machine-readable line in exactly this format:
-MISCONCEPTION_ID: <id>
-Choose exactly one ID from this list, based on the error and supplied code:
-{misconception_ids}
-Do not invent IDs. The application removes this line before showing the response.
 """
+
+SYSTEM_PROMPT_V2 = SYSTEM_PROMPT_V1.replace(
+    "Hint level 1: In one or two plain sentences, name only the general kind of problem, then ask\n"
+    "one reflective question. Stay under 70 words. Do not mention any file name, line number,\n"
+    "variable name, or function name from the traceback. Do not include code. Do not name the fix.",
+    "Hint level 1: Give only one short plain-language observation or one guiding question about\n"
+    "the general kind of problem. Stay under 70 words. Do not include code, a line or file, any\n"
+    "traceback name, a corrected expression, or instructions that state the fix.",
+)
+SYSTEM_PROMPT = SYSTEM_PROMPT_V2
+
+
+def _resolve_api_key(api_key: str | None) -> str | None:
+    if isinstance(api_key, str):
+        api_key = api_key.strip()
+    if not api_key:
+        try:
+            from dotenv import load_dotenv
+        except ImportError:
+            pass
+        else:
+            load_dotenv()
+        api_key = os.getenv("GEMINI_API_KEY")
+    return api_key
+
+
+def _prompt_for_version(prompt_version: str | None) -> tuple[str, str]:
+    version = (prompt_version or os.getenv("CODEBUDDY_LEVEL1_PROMPT_VERSION", "v2")).strip().lower()
+    prompts = {"v1": SYSTEM_PROMPT_V1, "v2": SYSTEM_PROMPT_V2}
+    if version not in prompts:
+        raise ValueError("prompt_version must be v1 or v2.")
+    system_prompt = prompts[version]
+    system_prompt += (
+        "\n\nAfter the hint, add a final machine-readable line in exactly this format:\n"
+        "MISCONCEPTION_ID: <id>\n"
+        "Choose exactly one ID from this list, based on the error and supplied code:\n"
+        + ", ".join(MISCONCEPTIONS)
+        + "\nDo not invent IDs. The application removes this line before showing the response."
+    )
+    return version, system_prompt
+
+
+def _split_model_response(raw_response: str, error_type: object) -> tuple[str, str | None, Mapping]:
+    match = re.search(r"(?:^|\n)MISCONCEPTION_ID:\s*([a-z0-9_]+)\s*$", raw_response.strip())
+    if match:
+        misconception_id = match.group(1)
+        misconception = misconception_for_id(misconception_id)
+        hint = raw_response.strip()[:match.start()].strip()
+        if misconception is not None:
+            return hint, misconception_id, misconception
+        raw_response = hint
+    misconception_id, misconception = fallback_misconception(error_type)
+    return raw_response.strip(), misconception_id, misconception
+
+
+def _request_debug_response(
+    error_text: str,
+    hint_level: int,
+    code_context: object,
+    api_key: str | None,
+    prompt_version: str | None,
+    retry_instruction: str = "",
+) -> tuple[str, str | None, Mapping]:
+    details = parse_traceback(error_text)
+    _version, system_prompt = _prompt_for_version(prompt_version)
+    if retry_instruction:
+        system_prompt += "\n\n" + retry_instruction
+    prompt = _build_prompt(error_text, hint_level, code_context, details)
+    raw = generate_text(
+        prompt,
+        system_prompt,
+        temperature=0.25,
+        max_output_tokens=1400,
+        api_key=api_key,
+    )
+    return _split_model_response(raw, details["error_type"])
+
+
+def generate_level1_candidate(
+    error_text: str,
+    code_context: object = None,
+    api_key: str | None = None,
+    prompt_version: str | None = None,
+) -> str:
+    """Generate one unguarded level-1 candidate for the evaluation harness."""
+    if not isinstance(error_text, str) or not error_text.strip():
+        raise ValueError("error_text must contain an error message or Python traceback.")
+    selected_key = _resolve_api_key(api_key)
+    hint, _misconception_id, _misconception = _request_debug_response(
+        error_text, 1, code_context, selected_key, prompt_version
+    )
+    return hint
 
 
 BEGINNER_ERROR_TESTS = [
@@ -147,49 +234,45 @@ def debug_error(
     hint_level: int,
     code_context: object = None,
     api_key: str | None = None,
+    fix_tokens: object = (),
+    prompt_version: str | None = None,
 ) -> str:
     """Return a beginner-friendly debugging hint at the requested level (1, 2, or 3)."""
-    if isinstance(api_key, str):
-        api_key = api_key.strip()
     if isinstance(hint_level, bool) or not isinstance(hint_level, int) or hint_level not in (1, 2, 3):
         raise ValueError("hint_level must be 1, 2, or 3.")
     if not isinstance(error_text, str) or not error_text.strip():
         raise ValueError("error_text must contain an error message or Python traceback.")
-
-    if not api_key:
-        try:
-            from dotenv import load_dotenv
-        except ImportError:
-            pass
-        else:
-            load_dotenv()
-        api_key = os.getenv("GEMINI_API_KEY")
+    selected_key = _resolve_api_key(api_key)
     details = parse_traceback(error_text)
-    prompt = _build_prompt(error_text, hint_level, code_context, details)
-    system_prompt = SYSTEM_PROMPT.format(misconception_ids=", ".join(MISCONCEPTIONS))
+    classification_id: str | None = None
+    misconception: Mapping
     try:
-        raw_response = generate_text(
-            prompt,
-            system_prompt,
-            temperature=0.25,
-            max_output_tokens=1400,
-            api_key=api_key,
+        hint, classification_id, misconception = _request_debug_response(
+            error_text, hint_level, code_context, selected_key, prompt_version
         )
-        match = re.search(r"(?:^|\n)MISCONCEPTION_ID:\s*([a-z0-9_]+)\s*$", raw_response.strip())
-        if match:
-            misconception_id = match.group(1)
-            misconception = misconception_for_id(misconception_id)
-            hint = raw_response.strip()[:match.start()].strip()
-        else:
-            misconception_id, misconception = fallback_misconception(details["error_type"])
-            hint = raw_response.strip()
-        if misconception is None:
-            misconception_id, misconception = fallback_misconception(details["error_type"])
+        if hint_level == 1 and not leak_check(hint, fix_tokens):
+            hint, retry_id, retry_misconception = _request_debug_response(
+                error_text,
+                hint_level,
+                code_context,
+                selected_key,
+                prompt_version,
+                "The prior draft revealed code or a fix. Rewrite it as a safe level-1 nudge, "
+                "with no code or fix details. Keep the misconception ID line.",
+            )
+            if retry_id:
+                classification_id = retry_id
+            misconception = retry_misconception
+            if not leak_check(hint, fix_tokens):
+                hint = "This may involve " + misconception["name"].lower() + ". What clue in the error helps you identify the kind of problem?"
+                classification_id, misconception = fallback_misconception(details["error_type"])
+        elif hint_level == 1 and not classification_id:
+            classification_id, misconception = fallback_misconception(details["error_type"])
     except Exception:
-        misconception_id, misconception = fallback_misconception(details["error_type"])
+        classification_id, misconception = fallback_misconception(details["error_type"])
         hint = "I couldn't generate a live debugging hint right now. Please try again in a moment."
 
-    del misconception_id
+    del classification_id
     return (
         f"{hint}\n\nLikely misconception: {misconception['name']} - "
         f"{misconception['explanation']}"

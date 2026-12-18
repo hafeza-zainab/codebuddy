@@ -20,6 +20,7 @@ from evaluation_view import (
 )
 from explain_mode import explain_repo
 from repo_loader import RepoLoaderError, load_repo
+from release_notes import RELEASES, VERSION
 
 
 PACE = 1.0
@@ -461,6 +462,17 @@ def main() -> None:
 
     with st.sidebar:
         st.header("Repository")
+        with st.expander("What's new", expanded=False):
+            for release_index, release in enumerate(RELEASES):
+                badge = " · NEW" if release_index == 0 else ""
+                st.markdown(f"### v{release['version']}{badge}")
+                if release["date"]:
+                    st.caption(str(release["date"]))
+                sections = release["sections"]
+                if isinstance(sections, dict):
+                    for section_name, section_text in sections.items():
+                        st.markdown(f"**{section_name}**")
+                        st.markdown(str(section_text))
         repo_url = st.text_input(
             "Public GitHub repo URL",
             placeholder="https://github.com/owner/repository",
@@ -524,6 +536,7 @@ def main() -> None:
 
         _render_evaluation_section()
 
+    st.caption(f"CodeBuddy v{VERSION}")
     user_message = st.chat_input(
         "Ask a question or paste a Python error/traceback...",
         disabled=not repo_is_ready or demo_active,

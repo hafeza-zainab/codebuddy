@@ -8,14 +8,14 @@ Working branch: `constructed-update` (created from `main`). Changes for this eff
 - [x] Phase 2: Level-1 leak guard — deterministic leak checks; v1/v2 prompts; one retry and safe fallback; phase suite 17/17 passed.
 - [x] Phase 3: Evaluation harness — 20 draft Python/JavaScript cases; offline `--mock` mode; live per-version runner; RESULTS.md pending; phase suite 22/22 passed; no live calls made.
 - [x] Phase 4: Evaluation section — saved summary, per-case table, failures, limits and pending state; phase suite 25/25 passed.
-- [ ] Phase 5: What's new
+- [x] Phase 5: What's new — changelog parser, app VERSION from top entry, dynamic sidebar panel and footer badge; phase suite 29/29 passed.
 - [ ] Phase 6: Updated guided demo
 - [ ] Phase 7: Docs
 - [ ] Phase 8: Final report
 
 ## Current status
 
-Started from commit `98634c9` on `main`. Phases 1–4 are complete on `constructed-update`. No live Gemini calls have been made.
+Started from commit `98634c9` on `main`. Phases 1–5 are complete on `constructed-update`. No live Gemini calls have been made.
 
 ## Verification and commits
 
@@ -25,3 +25,4 @@ Record each phase's tests, commit hash, and branch push here as it is completed.
 - Phase 2: 17/17 tests passed; committed and pushed on this branch.
 - Phase 3: 22/22 tests passed; `--mock` emitted 40 visibly marked canned records and did not create results.json; committed and pushed on this branch.
 - Phase 4: 25/25 tests passed; no results.json exists, so the app reports pending; committed and pushed on this branch.
+- Phase 5: 29/29 tests passed; parser returns all changelog releases newest first and verifies app version; committed and pushed on this branch.

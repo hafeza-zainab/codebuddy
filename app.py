@@ -309,9 +309,9 @@ def _clear_demo_state() -> None:
             del st.session_state[key]
 
 
-def _render_evaluation_section() -> None:
+def _render_evaluation_section(expanded: bool = False) -> None:
     """Show saved evaluation data or an explicit pending notice."""
-    with st.expander("Evaluation", expanded=False):
+    with st.expander("Evaluation", expanded=expanded):
         try:
             results = load_evaluation_results()
         except (OSError, ValueError):
@@ -342,6 +342,22 @@ def _render_evaluation_section() -> None:
         st.markdown("### What we have not done")
         st.write("No user trial has been run yet. The planned classroom pilot is described in docs/PILOT_PLAN.md.")
         st.caption(EVALUATION_LIMITATIONS)
+
+
+def _render_whats_new_demo_panel() -> None:
+    """Show the same changelog entries as the sidebar panel in the guided demo."""
+    with st.container(border=True):
+        st.subheader("What's new")
+        for release_index, release in enumerate(RELEASES):
+            badge = " · NEW" if release_index == 0 else ""
+            st.markdown(f"### v{release['version']}{badge}")
+            if release["date"]:
+                st.caption(str(release["date"]))
+            sections = release["sections"]
+            if isinstance(sections, dict):
+                for section_name, section_text in sections.items():
+                    st.markdown(f"**{section_name}**")
+                    st.markdown(str(section_text))
 
 
 @st.fragment(run_every=DEMO_TICK_SECONDS * PACE)
@@ -394,9 +410,12 @@ def _render_demo() -> None:
             _clear_demo_state()
             st.rerun()
 
-        if narration_on and AUDIO_CLIPS_AVAILABLE:
+        narration_step = step.get("narration_step")
+        if narration_step is None and step_index < 8:
+            narration_step = step_index + 1
+        if narration_on and AUDIO_CLIPS_AVAILABLE and narration_step is not None:
             st.html(
-                f'<span data-codebuddy-demo-step="{step_index + 1}" style="display:none"></span>'
+                f'<span data-codebuddy-demo-step="{narration_step}" style="display:none"></span>'
             )
 
         st.progress(
@@ -432,12 +451,17 @@ def _render_demo() -> None:
                 st.markdown(visible_text)
 
         if not is_typing:
-            with st.chat_message("assistant"):
-                if step["mode"] == "explain":
-                    st.caption("Repository explanation")
-                elif step["hint_level"] is not None:
-                    st.caption(f"Debug help · hint level {step['hint_level']}")
-                st.markdown(step["response"])
+            if step.get("feature_panel") == "whats_new":
+                _render_whats_new_demo_panel()
+            elif step.get("feature_panel") == "evaluation":
+                _render_evaluation_section(expanded=True)
+            else:
+                with st.chat_message("assistant"):
+                    if step["mode"] == "explain":
+                        st.caption("Repository explanation")
+                    elif step["hint_level"] is not None:
+                        st.caption(f"Debug help · hint level {step['hint_level']}")
+                    st.markdown(step["response"])
 
 
 def main() -> None:

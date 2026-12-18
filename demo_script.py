@@ -1,4 +1,4 @@
-"Demo replays sample responses recorded from live runs of this bot. Intro and closing messages are scripted."
+"Demo replays recorded sample responses and scripted feature panels. Intro and closing messages are scripted."
 
 DEMO_REPO_URL = "https://github.com/hafeza-zainab/codebuddy"
 
@@ -7,7 +7,7 @@ DEMO_TRACEBACK = '''Traceback (most recent call last):
     print(user_name)
 NameError: name 'user_name' is not defined'''
 
-SAMPLE_NOTE = "Demo replays sample responses recorded from live runs of this bot. Intro and closing messages are scripted."
+SAMPLE_NOTE = "Demo replays recorded sample responses and scripted feature panels. Intro and closing messages are scripted."
 
 DEMO_STEPS = [
     {
@@ -67,10 +67,41 @@ DEMO_STEPS = [
         "response": "A `NameError` occurs when you try to use a variable name that the computer does not recognize. This usually happens because the variable has not been created yet, or because there is a spelling difference between where you defined the variable and where you are trying to use it.\n\nIn your code on line 3, you are trying to print `user_name`, but the computer has no record of a variable with that exact name. To fix this, you must define the variable before you try to print it.\n\nFor example, you need to assign a value to it first:\n\n```python\nuser_name = \"Alice\"  # You must define the variable first\nprint(user_name)     # Now the computer knows what user_name is\n```\n\nCheck to make sure that you have assigned a value to `user_name` earlier in your script and that the spelling matches exactly, including capitalization.",
     },
     {
+        "caption": "The recorded level 1 hint is followed by its likely misconception label.",
+        "user_message": None,
+        "mode": "debug",
+        "hint_level": 1,
+        "response": "This error happens because the computer is trying to use a name that it hasn't been introduced to yet. Have you checked if you created and named this item before trying to print it?\n\nLikely misconception: Wrong or undefined variable - A small spelling difference or a missing definition can make a name unavailable.",
+    },
+    {
+        "caption": "A recorded illustration shows a leaking draft rejected and a safe nudge displayed.",
+        "user_message": None,
+        "mode": "debug",
+        "hint_level": 1,
+        "response": "Recorded illustration (sample, not a live model call): the draft said, ‘You should use `user_name`.’ The level-1 leak guard rejected that draft. The safe nudge shown instead is: ‘What kind of value does the error mention?’\n\nLikely misconception: Wrong or undefined variable - A small spelling difference or a missing definition can make a name unavailable.",
+    },
+    {
+        "caption": "The What's new panel lists release versions newest first and marks the latest NEW.",
+        "user_message": None,
+        "mode": None,
+        "hint_level": None,
+        "feature_panel": "whats_new",
+        "response": "The panel reads every release from CHANGELOG.md and labels the newest entry NEW.",
+    },
+    {
+        "caption": "The Evaluation section shows pending results and explains the evaluation limits.",
+        "user_message": None,
+        "mode": None,
+        "hint_level": None,
+        "feature_panel": "evaluation",
+        "response": "Results are pending until the author runs the live evaluation. No learner pilot has been run.",
+    },
+    {
         "caption": "The closing message is visible.",
         "user_message": None,
         "mode": None,
         "hint_level": None,
+        "narration_step": 9,
         "response": "Thanks for trying the CodeBuddy demo. You can now explore another public repository or paste an error to get hints.",
     },
 ]

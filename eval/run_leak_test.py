@@ -226,11 +226,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.mock:
         print(json.dumps(run_mock(cases), ensure_ascii=False, indent=2))
         return 0
-    if not args.prompt_version:
-        parser.error("--live requires --prompt-version v1 or v2")
-    run = run_live(cases, args.prompt_version)
-    save_live_run(run, args.prompt_version)
-    print(f"Saved {run['case_count']} live {args.prompt_version} cases to {RESULTS_PATH}")
+    versions = (args.prompt_version,) if args.prompt_version else PROMPT_VERSIONS
+    for version in versions:
+        run = run_live(cases, version)
+        save_live_run(run, version)
+        print(f"Saved {run['case_count']} live {version} cases to {RESULTS_PATH}")
     return 0
 
 

@@ -55,6 +55,13 @@ class EvaluationHarnessTests(unittest.TestCase):
             self.assertEqual(payload["runs"]["v1"]["cases"][0]["hint"], "sample")
             self.assertIn("RESULTS PENDING", report.read_text(encoding="utf-8"))
 
+    def test_live_cli_defaults_to_both_prompt_versions(self):
+        calls = []
+        with patch.object(harness, "run_live", side_effect=lambda cases, version: calls.append(version) or {"case_count": 20}), patch.object(harness, "save_live_run"):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(harness.main(["--live"]), 0)
+        self.assertEqual(calls, ["v1", "v2"])
+
 
 if __name__ == "__main__":
     unittest.main()

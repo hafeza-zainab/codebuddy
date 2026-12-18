@@ -11,6 +11,13 @@ import streamlit as st
 
 from debug_mode import debug_with_repo
 from demo_script import DEMO_STEPS, SAMPLE_NOTE
+from evaluation_view import (
+    LIMITATIONS as EVALUATION_LIMITATIONS,
+    case_rows,
+    evaluation_failures,
+    evaluation_summary,
+    load_evaluation_results,
+)
 from explain_mode import explain_repo
 from repo_loader import RepoLoaderError, load_repo
 
@@ -301,6 +308,41 @@ def _clear_demo_state() -> None:
             del st.session_state[key]
 
 
+def _render_evaluation_section() -> None:
+    """Show saved evaluation data or an explicit pending notice."""
+    with st.expander("Evaluation", expanded=False):
+        try:
+            results = load_evaluation_results()
+        except (OSError, ValueError):
+            st.error("Saved evaluation results could not be read.")
+            return
+        if results is None:
+            st.info("Results pending: run eval/run_leak_test.py --live")
+        else:
+            st.caption(
+                f"Date: {results.get('date_utc', 'not recorded')} · "
+                f"Model(s): {results.get('model_name', 'not recorded')}"
+            )
+            st.markdown("### Summary")
+            st.dataframe(evaluation_summary(results), hide_index=True, use_container_width=True)
+            st.markdown("### Per-case results")
+            rows = case_rows(results)
+            if rows:
+                st.dataframe(rows, hide_index=True, use_container_width=True)
+            failures = evaluation_failures(results)
+            st.markdown("### Leaks and failed generations")
+            if failures:
+                st.dataframe(failures, hide_index=True, use_container_width=True)
+            else:
+                st.write("No leak or failed generation is recorded for completed prompt versions.")
+
+        st.markdown("### How this was tested")
+        st.write("The live harness generates one level-1 hint per case and prompt version, then applies the deterministic leak check. Mock mode is offline and is not used for these results.")
+        st.markdown("### What we have not done")
+        st.write("No user trial has been run yet. The planned classroom pilot is described in docs/PILOT_PLAN.md.")
+        st.caption(EVALUATION_LIMITATIONS)
+
+
 @st.fragment(run_every=DEMO_TICK_SECONDS * PACE)
 def _render_demo() -> None:
     """Render and advance the isolated, sample-only demo replay."""
@@ -479,6 +521,8 @@ def main() -> None:
                 if message.get("mode_label"):
                     st.caption(message["mode_label"])
                 st.markdown(message["content"])
+
+        _render_evaluation_section()
 
     user_message = st.chat_input(
         "Ask a question or paste a Python error/traceback...",

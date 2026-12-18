@@ -17,9 +17,9 @@ All eight implementation phases are complete on branch `constructed-update`, cre
 
 ## Tests and evaluation status
 
-The final local suite passed **40 tests** with `python -m unittest discover -s tests -v`. Python syntax parsing passed for **22 Python files**. Offline mock mode emitted **40 visibly marked canned records** across both prompt versions and did not create `eval/results.json`.
+The final local suite passed **42 tests** with `python -m unittest discover -s tests -v`. Python syntax parsing passed for **22 Python files**. Offline mock mode emitted **40 visibly marked canned records** across both prompt versions and did not create `eval/results.json`.
 
-No live Gemini calls were made. `eval/results.json` does not exist, so evaluation metrics in `eval/RESULTS.md` and `docs/CONSTRUCTED_WRITEUP.md` remain **RESULTS PENDING**. No learner pilot has been run. The mock records are harness checks, not evaluation results.
+The live comparison was attempted for both prompt versions, but all requests failed during DNS resolution before Gemini returned an HTTP status or model response. The saved report records 20 generation errors for v1 and 20 for v2, with zero hints checked; there is no valid leak-rate comparison. No learner pilot has been run. The mock records are harness checks, not evaluation results.
 
 ## Remaining author review
 
@@ -44,6 +44,8 @@ After reviewing `eval/cases.json` and setting `GEMINI_API_KEY` locally, run the 
 ```sh
 python eval/run_leak_test.py --live
 ```
+
+The current environment could not resolve the Gemini API host. Rerun this command from a network where Gemini is reachable; do not interpret generation errors as successful or non-leaking hints.
 
 Build the write-up from the resulting `eval/results.json`:
 

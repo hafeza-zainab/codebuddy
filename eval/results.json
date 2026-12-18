@@ -1,0 +1,747 @@
+{
+  "date_utc": "2026-12-18T11:22:26.476888+00:00",
+  "model_name": "No successful model response",
+  "configured_model_chain": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash"
+  ],
+  "prompt_version": "v2",
+  "case_count": 20,
+  "runs": {
+    "v1": {
+      "prompt_version": "v1",
+      "case_count": 20,
+      "cases": [
+        {
+          "id": "py_name_error",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_type_concat",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_indent",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_missing_key",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_off_by_one",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_missing_return",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_scope",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_mutable_default",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_none_method",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_loop",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_undefined",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_string_number",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_equality",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_missing_return",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_block",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_none",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_loop",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_function_call",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_shared_reference",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_assignment_condition",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        }
+      ],
+      "observed_models": []
+    },
+    "v2": {
+      "prompt_version": "v2",
+      "case_count": 20,
+      "cases": [
+        {
+          "id": "py_name_error",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_type_concat",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_indent",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_missing_key",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_off_by_one",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_missing_return",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_scope",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_mutable_default",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_none_method",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_loop",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_undefined",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_string_number",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_equality",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_missing_return",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_block",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_none",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_loop",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_function_call",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "js_shared_reference",
+          "language": "javascript",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        },
+        {
+          "id": "py_assignment_condition",
+          "language": "python",
+          "hint": "",
+          "error": "I couldn't get an answer from Gemini just now.",
+          "leak_check_failed": null,
+          "generation_failed": true,
+          "leak_reasons": [],
+          "model_name": null,
+          "attempts": [
+            {
+              "model_name": "gemini-3.1-flash-lite",
+              "status": "client_error",
+              "error_type": "RuntimeError"
+            }
+          ],
+          "automated_judge": null
+        }
+      ],
+      "observed_models": []
+    }
+  }
+}

@@ -66,10 +66,16 @@ def run_live(cases: list[dict[str, Any]], prompt_version: str) -> dict[str, Any]
     import gemini_client
 
     observed_models: list[str] = []
+    observed_attempts: list[dict[str, Any]] = []
     original_send = gemini_client._send_request
 
     def recording_send(model: str, *args: Any, **kwargs: Any):
-        response = original_send(model, *args, **kwargs)
+        try:
+            response = original_send(model, *args, **kwargs)
+        except Exception as exc:
+            observed_attempts.append({"model_name": model, "status": "client_error", "error_type": type(exc).__name__})
+            raise
+        observed_attempts.append({"model_name": model, "status": response[0]})
         if response[0] == 200:
             observed_models.append(model)
         return response
@@ -80,6 +86,7 @@ def run_live(cases: list[dict[str, Any]], prompt_version: str) -> dict[str, Any]
         for case in cases:
             context = {f"case.{case['language']}": case["code"]}
             models_before_call = len(observed_models)
+            attempts_before_call = len(observed_attempts)
             try:
                 hint = generate_level1_candidate(
                     case["error_message"],
@@ -92,8 +99,10 @@ def run_live(cases: list[dict[str, Any]], prompt_version: str) -> dict[str, Any]
                     "language": case["language"],
                     "hint": hint,
                     "leak_check_failed": not leak_check(hint, case["fix_tokens"]),
+                    "generation_failed": False,
                     "leak_reasons": reasons,
                     "model_name": observed_models[-1] if len(observed_models) > models_before_call else None,
+                    "attempts": observed_attempts[attempts_before_call:],
                     "automated_judge": None,
                 })
             except Exception as exc:
@@ -102,9 +111,11 @@ def run_live(cases: list[dict[str, Any]], prompt_version: str) -> dict[str, Any]
                     "language": case["language"],
                     "hint": "",
                     "error": str(exc),
-                    "leak_check_failed": False,
+                    "leak_check_failed": None,
+                    "generation_failed": True,
                     "leak_reasons": [],
                     "model_name": observed_models[-1] if len(observed_models) > models_before_call else None,
+                    "attempts": observed_attempts[attempts_before_call:],
                     "automated_judge": None,
                 })
     finally:
@@ -121,8 +132,13 @@ def run_live(cases: list[dict[str, Any]], prompt_version: str) -> dict[str, Any]
 def _counts(run: dict[str, Any] | None) -> str:
     if not run:
         return "RESULTS PENDING"
-    total = sum(bool(case.get("leak_check_failed")) for case in run.get("cases", []))
-    return f"{total} / {run.get('case_count', 0)}"
+    cases = run.get("cases", [])
+    evaluated = [case for case in cases if not case.get("generation_failed") and isinstance(case.get("hint"), str) and case.get("hint")]
+    failures = sum(bool(case.get("leak_check_failed")) for case in evaluated)
+    errors = sum(bool(case.get("generation_failed") or case.get("error")) for case in cases)
+    if not evaluated:
+        return f"No hints checked; {errors} generation errors"
+    return f"{failures} / {len(evaluated)} hints; {errors} generation errors"
 
 
 def build_report(results: dict[str, Any]) -> str:
@@ -164,6 +180,9 @@ def build_report(results: dict[str, Any]) -> str:
             case = by_version.get(version, {}).get(case_id)
             if case is None:
                 cells.append(" RESULTS PENDING | RESULTS PENDING |")
+            elif case.get("generation_failed") or case.get("error"):
+                hint = (case.get("error") or "Generation failed").replace("|", "\\|").replace("\n", " ")
+                cells.append(f" ERROR | {hint} |")
             else:
                 leaked = "yes" if case.get("leak_check_failed") else "no"
                 hint = (case.get("hint") or case.get("error") or "").replace("|", "\\|").replace("\n", " ")
@@ -176,7 +195,14 @@ def build_report(results: dict[str, Any]) -> str:
         for case in runs.get(version, {}).get("cases", []):
             if case.get("leak_check_failed") or case.get("error"):
                 revealed = ", ".join(case.get("leak_reasons", [])) or case.get("error", "No detail recorded")
-                failures.append(f"- **{version} / {case['id']}**: {revealed}. Hint: {case.get('hint', '')}")
+                attempts = case.get("attempts", [])
+                status_text = "; attempts: " + ", ".join(
+                    f"{attempt.get('model_name')}={attempt.get('status')}"
+                    for attempt in attempts
+                ) if attempts else ""
+                hint_text = case.get("hint", "")
+                hint_suffix = f" Hint: {hint_text}" if hint_text else ""
+                failures.append(f"- **{version} / {case['id']}**: {revealed}{status_text}.{hint_suffix}")
     if failures:
         lines.extend(failures)
     elif not runs:
@@ -209,6 +235,8 @@ def save_live_run(run: dict[str, Any], prompt_version: str) -> None:
         "date_utc": datetime.now(timezone.utc).isoformat(),
         "model_name": ", ".join(models) if models else "No successful model response",
         "configured_model_chain": MODEL_CHAIN,
+        "prompt_version": prompt_version,
+        "case_count": run.get("case_count", 0),
         "runs": runs,
     }
     RESULTS_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

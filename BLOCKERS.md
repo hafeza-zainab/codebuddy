@@ -3,7 +3,7 @@
 These items need the repository owner or deployment owner. No secrets are requested or recorded here.
 
 - The cases in `eval/cases.json` were reviewed and corrected for code/behavior mismatches, including the undefined list, JavaScript `NaN` behavior, and the uncommon Python walrus example. They remain AI-drafted; the author should review expected misconception IDs and fix tokens before treating live comparisons as meaningful.
-- Run the live comparison in a PowerShell session where `GEMINI_API_KEY` is already set: `python eval/run_leak_test.py --live`. The key was not set in this sandbox, so Gemini was not called. Inspect recorded responses before sharing or relying on the report.
+- The project `.env` has a key available in the project venv, and the live comparison was attempted for both prompt versions. All requests failed during DNS resolution before any HTTP status or model response; `eval/RESULTS.md` therefore reports 20 generation errors per version and no hints checked. Rerun `python eval/run_leak_test.py --live` from a network environment that can reach Gemini. The key was never printed or stored in results.
 - Create a second free Render service from `constructed-update`, copy the existing service's environment variables using the Render dashboard, and open the new URL in an incognito window. This needs authenticated Render account access; no Render deployment configuration or CLI is present in the repository. The existing judged `main` service was left untouched.
 - Submit the write-up to Devpost and add the new service URL. This requires the author's authenticated Devpost account and the eventual Render URL; neither was available here.
 

@@ -19,7 +19,55 @@ The work was organized into phases on the `constructed-update` branch. Existing 
 ## Evaluation
 
 <!-- EVALUATION_START -->
-RESULTS PENDING
+Evaluation date (UTC): 2026-12-18T11:22:26.476888+00:00
+Recorded model(s): No successful model response
+
+| Prompt | Hints checked | Leak-check failures | Generation errors |
+|---|---:|---:|---:|
+| v1 | 0 | 0 | 20 |
+| v2 | 0 | 0 | 20 |
+
+Recorded leaks and failed generations:
+- v1 / py_name_error: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_type_concat: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_indent: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_missing_key: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_off_by_one: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_missing_return: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_scope: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_mutable_default: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_none_method: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_loop: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / js_undefined: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / js_string_number: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / js_equality: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / js_missing_return: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / js_block: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / js_none: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / js_loop: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / js_function_call: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / js_shared_reference: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v1 / py_assignment_condition: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_name_error: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_type_concat: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_indent: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_missing_key: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_off_by_one: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_missing_return: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_scope: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_mutable_default: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_none_method: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_loop: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / js_undefined: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / js_string_number: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / js_equality: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / js_missing_return: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / js_block: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / js_none: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / js_loop: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / js_function_call: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / js_shared_reference: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
+- v2 / py_assignment_condition: I couldn't get an answer from Gemini just now.; attempts: gemini-3.1-flash-lite=client_error.
 <!-- EVALUATION_END -->
 
 The evaluation uses drafted cases and a deterministic leak check. It does not establish whether learners understand or retain the concepts.

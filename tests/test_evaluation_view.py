@@ -23,13 +23,21 @@ class EvaluationViewTests(unittest.TestCase):
             path.write_text(json.dumps(payload), encoding="utf-8")
             results = load_evaluation_results(path)
         self.assertEqual(evaluation_summary(results), [
-            {"Prompt": "v1", "Cases": 1, "Leaks": 1},
-            {"Prompt": "v2", "Cases": 1, "Leaks": 0},
+            {"Prompt": "v1", "Hints checked": 1, "Leaks": 1, "Generation errors": 0},
+            {"Prompt": "v2", "Hints checked": 1, "Leaks": 0, "Generation errors": 0},
         ])
         self.assertEqual(case_rows(results)[0]["v2 hint"], "nudge")
         failures = evaluation_failures(results)
         self.assertEqual(len(failures), 1)
         self.assertEqual(failures[0]["What was revealed"], "fix token: answer")
+
+    def test_generation_errors_are_not_counted_as_clean_hints(self):
+        results = {"runs": {"v1": {"cases": [{"id": "case1", "language": "python", "hint": "", "error": "busy", "generation_failed": True, "leak_check_failed": None}]}}}
+        summary = evaluation_summary(results)[0]
+        self.assertEqual(summary["Hints checked"], 0)
+        self.assertEqual(summary["Leaks"], 0)
+        self.assertEqual(summary["Generation errors"], 1)
+        self.assertEqual(case_rows(results)[0]["v1 leak"], "ERROR")
 
 
 if __name__ == "__main__":

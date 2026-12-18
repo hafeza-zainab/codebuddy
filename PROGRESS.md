@@ -15,7 +15,7 @@ Working branch: `constructed-update` (created from `main`). Changes for this eff
 
 ## Current status
 
-Started from commit `98634c9` on `main`. Phases 1–8 are complete on `constructed-update`. No live Gemini calls have been made.
+Started from commit `98634c9` on `main`. Phases 1–8 are complete on `constructed-update`. The live Gemini evaluation was attempted but failed during DNS resolution before any HTTP response.
 
 ## Verification and commits
 
@@ -34,5 +34,6 @@ Record each phase's tests, commit hash, and branch push here as it is completed.
 
 - Verified remote `main` remains `98634c9`, the feature branch was `3fc7f7c` before this review, and the remote credential-prefix scan returned no matches at that point.
 - Reviewed all 20 drafted cases. Corrected the index example to define its list, corrected JavaScript missing-return behavior to `NaN`, replaced the unusual Python walrus case with an invalid equality-condition example, and tightened fix tokens. The cases remain AI-drafted and need author review.
-- Full suite after case review: 40/40 passed. Streamlit AppTest opened the app with no exceptions and displayed the What's new and Evaluation demo panels. No Gemini key was available, so no live evaluation was run; results remain pending.
+- Full suite after case review: 40/40 passed at that point. Streamlit AppTest opened the app with no exceptions and displayed the What's new and Evaluation demo panels. The project venv later confirmed a local key was set; all live requests failed in DNS resolution before receiving an HTTP response.
+- Final evaluation/reporting follow-up: the v1/v2 live run recorded 20 generation errors per version because DNS resolution failed before an HTTP response. The report and app now label these as generation errors, not clean hints; no leak-rate comparison can be drawn. `tools/build_writeup.py` copied this exact status into the write-up. Final unittest run: 42/42 passed; AppTest rendered the app with 0 exceptions and showed the What's new and Evaluation sections.
 - Render second-service setup and Devpost submission require the author's authenticated accounts and are listed in BLOCKERS.md.

@@ -20,18 +20,20 @@ def render_evaluation(results: dict[str, Any] | None) -> str:
         f"Evaluation date (UTC): {results.get('date_utc', 'not recorded')}",
         f"Recorded model(s): {results.get('model_name', 'not recorded')}",
         "",
-        "| Prompt | Cases recorded | Leak-check failures |",
-        "|---|---:|---:|",
+        "| Prompt | Hints checked | Leak-check failures | Generation errors |",
+        "|---|---:|---:|---:|",
     ]
     runs = results.get("runs", {})
     for version in ("v1", "v2"):
         run = runs.get(version)
         if not run:
-            lines.append(f"| {version} | RESULTS PENDING | RESULTS PENDING |")
+            lines.append(f"| {version} | RESULTS PENDING | RESULTS PENDING | RESULTS PENDING |")
             continue
         cases = run.get("cases", [])
-        failed = sum(bool(case.get("leak_check_failed")) for case in cases)
-        lines.append(f"| {version} | {len(cases)} | {failed} |")
+        evaluated = [case for case in cases if not case.get("generation_failed") and not case.get("error") and case.get("hint")]
+        failed = sum(bool(case.get("leak_check_failed")) for case in evaluated)
+        generation_errors = sum(bool(case.get("generation_failed") or case.get("error")) for case in cases)
+        lines.append(f"| {version} | {len(evaluated)} | {failed} | {generation_errors} |")
     failures = [
         (version, case)
         for version in ("v1", "v2")
@@ -42,7 +44,13 @@ def render_evaluation(results: dict[str, Any] | None) -> str:
     if failures:
         for version, case in failures:
             details = ", ".join(case.get("leak_reasons", [])) or case.get("error", "No reason recorded")
-            lines.append(f"- {version} / {case.get('id', 'unknown')}: {details}. Hint: {case.get('hint', '')}")
+            attempts = case.get("attempts", [])
+            status_text = "; attempts: " + ", ".join(
+                f"{attempt.get('model_name')}={attempt.get('status')}" for attempt in attempts
+            ) if attempts else ""
+            hint_text = case.get("hint", "")
+            hint_suffix = f" Hint: {hint_text}" if hint_text else ""
+            lines.append(f"- {version} / {case.get('id', 'unknown')}: {details}{status_text}.{hint_suffix}")
     else:
         lines.append("No leaks or failed generations are recorded for completed versions.")
     return "\n".join(lines)

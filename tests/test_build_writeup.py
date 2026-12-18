@@ -20,8 +20,18 @@ class BuildWriteupTests(unittest.TestCase):
         }
         rendered = render_evaluation(results)
         self.assertIn("| v1 | 1 | 1 |", rendered)
-        self.assertIn("| v2 | 1 | 0 |", rendered)
+        self.assertIn("| v1 | 1 | 1 | 0 |", rendered)
+        self.assertIn("| v2 | 1 | 0 | 0 |", rendered)
         self.assertIn("v1 / a: fenced code block", rendered)
+
+    def test_generation_errors_are_not_reported_as_zero_leaks_over_cases(self):
+        results = {"runs": {"v1": {"case_count": 2, "cases": [
+            {"id": "a", "hint": "", "error": "busy", "generation_failed": True, "leak_check_failed": None},
+            {"id": "b", "hint": "", "error": "busy", "generation_failed": True, "leak_check_failed": None},
+        ]}}}
+        rendered = render_evaluation(results)
+        self.assertIn("| v1 | 0 | 0 | 2 |", rendered)
+        self.assertNotIn("| v1 | 2 | 0 |", rendered)
 
     def test_build_updates_only_between_markers(self):
         with tempfile.TemporaryDirectory() as temp_dir:

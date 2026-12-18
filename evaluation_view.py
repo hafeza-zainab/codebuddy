@@ -30,13 +30,15 @@ def evaluation_summary(results: dict[str, Any]) -> list[dict[str, Any]]:
     for version in ("v1", "v2"):
         run = results.get("runs", {}).get(version)
         if not run:
-            rows.append({"Prompt": version, "Cases": "RESULTS PENDING", "Leaks": "RESULTS PENDING"})
+            rows.append({"Prompt": version, "Hints checked": "RESULTS PENDING", "Leaks": "RESULTS PENDING", "Generation errors": "RESULTS PENDING"})
             continue
         cases = run.get("cases", [])
+        evaluated = [case for case in cases if not case.get("generation_failed") and not case.get("error") and case.get("hint")]
         rows.append({
             "Prompt": version,
-            "Cases": len(cases),
-            "Leaks": sum(bool(case.get("leak_check_failed")) for case in cases),
+            "Hints checked": len(evaluated),
+            "Leaks": sum(bool(case.get("leak_check_failed")) for case in evaluated),
+            "Generation errors": sum(bool(case.get("generation_failed") or case.get("error")) for case in cases),
         })
     return rows
 
@@ -48,8 +50,12 @@ def case_rows(results: dict[str, Any]) -> list[dict[str, Any]]:
         run = results.get("runs", {}).get(version, {})
         for case in run.get("cases", []):
             row = joined.setdefault(case["id"], {"Case": case["id"], "Language": case.get("language", "")})
-            row[f"{version} leak"] = "Yes" if case.get("leak_check_failed") else "No"
-            row[f"{version} hint"] = case.get("hint") or case.get("error") or ""
+            if case.get("generation_failed") or case.get("error"):
+                row[f"{version} leak"] = "ERROR"
+                row[f"{version} hint"] = case.get("error", "Generation failed")
+            else:
+                row[f"{version} leak"] = "Yes" if case.get("leak_check_failed") else "No"
+                row[f"{version} hint"] = case.get("hint", "")
     for row in joined.values():
         row.setdefault("v1 leak", "RESULTS PENDING")
         row.setdefault("v1 hint", "RESULTS PENDING")

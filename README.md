@@ -2,6 +2,12 @@
 
 CodeBuddy is a beginner-friendly coding helper that explains public GitHub repositories and guides people through debugging errors.
 
+## What's new in v1.1
+
+Version 1.1 adds likely misconception labels after debug hints, a deterministic level-1 leak guard, an Evaluation section, a changelog-driven What's new panel, and an expanded sample demo. The level-1 guard checks a response, retries once when it finds a leak, and then uses a safe nudge if the retry still leaks.
+
+The evaluation harness compares the v1 and v2 level-1 prompts over the draft cases in `eval/cases.json`. Results are **RESULTS PENDING** until a live run is completed. The cases are AI-drafted and need author review before drawing conclusions.
+
 ## The problem and who it helps
 
 Beginners can get lost in an unfamiliar repository and stuck when an error appears. CodeBuddy is for students and first-time contributors who want a clearer place to start and helpful steps for understanding an error.
@@ -61,6 +67,28 @@ streamlit run app.py
 In the editor, add your key after GEMINI_API_KEY= and save the file.
 
 You can also skip the .env step: paste a key into the sidebar field after starting the app, or press Run demo, which needs no key.
+
+### Run the evaluation
+
+The offline mock mode checks the harness without a model call. Its output is marked MOCK and is never saved as evaluation results:
+
+```sh
+python eval/run_leak_test.py --mock
+```
+
+With `GEMINI_API_KEY` set in `.env` or the environment, run both prompt versions against the draft cases:
+
+```sh
+python eval/run_leak_test.py --live
+```
+
+The live command saves `eval/results.json` and `eval/RESULTS.md`. To run one prompt version only, add `--prompt-version v1` or `--prompt-version v2`. Build or refresh the ConstructEd write-up from saved evaluation results with:
+
+```sh
+python tools/build_writeup.py
+```
+
+Until a live evaluation has written `eval/results.json`, evaluation metrics remain **RESULTS PENDING**.
 
 ### Optional: GitHub token
 
@@ -133,6 +161,10 @@ Python, Streamlit, the GitHub REST API, and the Gemini API.
 ## Hackathon disclosure
 
 This project was built for **Build Your First AI App 2026** and work started after October 27, 2026. Codex was used for coding assistance; Gemini powers the app. Earlier prototypes of similar ideas existed separately; this repository was written from scratch for this event. AI assistance was used during coding, planning, testing, and documentation. Claude was used for planning and for writing prompts given to Codex. edge-tts was used once to generate narration audio. Streamlit, python-dotenv, and the GitHub API are used under their own terms.
+
+### Reused and new work
+
+This version builds on the existing CodeBuddy v1.0 repository: the repository explainer, staged debugging flow, repository loader, Gemini client, and sample demo remain the foundation. The ConstructEd work adds misconception labels, the level-1 leak guard and prompt comparison harness, an Evaluation section, changelog-driven release notes, additional demo panels, and the write-up and pilot plan. The existing explain mode, debug levels, and repository loader remain in use.
 
 ## Live demo and demo video
 

@@ -10,12 +10,12 @@ Working branch: `constructed-update` (created from `main`). Changes for this eff
 - [x] Phase 4: Evaluation section — saved summary, per-case table, failures, limits and pending state; phase suite 25/25 passed.
 - [x] Phase 5: What's new — changelog parser, app VERSION from top entry, dynamic sidebar panel and footer badge; phase suite 29/29 passed.
 - [x] Phase 6: Updated guided demo — 4 v1.1 feature steps added; new leak-guard illustration is explicitly sample-only; narration remains off by default; phase suite 34/34 passed.
-- [ ] Phase 7: Docs
+- [x] Phase 7: Docs — README v1.1/evaluation/disclosure/reuse notes; write-up builder, pilot plan, testing guide; write-up remains RESULTS PENDING; phase suite 37/37 passed.
 - [ ] Phase 8: Final report
 
 ## Current status
 
-Started from commit `98634c9` on `main`. Phases 1–6 are complete on `constructed-update`. No live Gemini calls have been made.
+Started from commit `98634c9` on `main`. Phases 1–7 are complete on `constructed-update`. No live Gemini calls have been made.
 
 ## Verification and commits
 
@@ -27,3 +27,4 @@ Record each phase's tests, commit hash, and branch push here as it is completed.
 - Phase 4: 25/25 tests passed; no results.json exists, so the app reports pending; committed and pushed on this branch.
 - Phase 5: 29/29 tests passed; parser returns all changelog releases newest first and verifies app version; committed and pushed on this branch.
 - Phase 6: 34/34 tests passed; demo contains 13 steps and retains the original nine clip mapping; committed and pushed on this branch.
+- Phase 7: 37/37 tests passed; `tools/build_writeup.py` leaves evaluation as RESULTS PENDING without eval/results.json; committed and pushed on this branch.

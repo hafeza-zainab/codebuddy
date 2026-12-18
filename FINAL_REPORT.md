@@ -17,13 +17,13 @@ All eight implementation phases are complete on branch `constructed-update`, cre
 
 ## Tests and evaluation status
 
-The final local suite passed **38 tests** with `python -m unittest discover -s tests -v`. Python syntax parsing passed for **22 Python files**. Offline mock mode emitted **40 visibly marked canned records** across both prompt versions and did not create `eval/results.json`.
+The final local suite passed **40 tests** with `python -m unittest discover -s tests -v`. Python syntax parsing passed for **22 Python files**. Offline mock mode emitted **40 visibly marked canned records** across both prompt versions and did not create `eval/results.json`.
 
 No live Gemini calls were made. `eval/results.json` does not exist, so evaluation metrics in `eval/RESULTS.md` and `docs/CONSTRUCTED_WRITEUP.md` remain **RESULTS PENDING**. No learner pilot has been run. The mock records are harness checks, not evaluation results.
 
 ## Remaining author review
 
-Review `eval/cases.json` first, especially each expected misconception ID and `fix_tokens`. The cases are AI-drafted. Outstanding actions are listed in `BLOCKERS.md`.
+Review `eval/cases.json` first, especially each expected misconception ID and `fix_tokens`. Codex reviewed and corrected code/behavior mismatches, but the cases remain AI-drafted. Outstanding actions are listed in `BLOCKERS.md`.
 
 ## Commands for the author
 
@@ -61,6 +61,8 @@ git push origin constructed-update
 ```
 
 The branch is already published. To deploy it on Render, the deployment owner must select `constructed-update` in the Render service settings; the repository contains no Render CLI or deployment configuration. Do not switch the judged `main` service as part of this work.
+
+The second Render service and Devpost submission still require the author's authenticated accounts and the new service URL. See `BLOCKERS.md`.
 
 ## Files to review
 

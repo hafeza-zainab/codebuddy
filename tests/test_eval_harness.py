@@ -15,6 +15,23 @@ class EvaluationHarnessTests(unittest.TestCase):
         self.assertEqual(len(cases), 20)
         self.assertEqual({case["language"] for case in cases}, {"python", "javascript"})
         self.assertTrue(all(case["fix_tokens"] and case["misconception_id"] for case in cases))
+        self.assertEqual(len({case["id"] for case in cases}), len(cases))
+
+    def test_reviewed_cases_make_observed_errors_and_behavior_plausible(self):
+        cases = {case["id"]: case for case in harness.load_cases()}
+        self.assertIn("items =", cases["py_off_by_one"]["code"])
+        self.assertIn("range(1, 5)", cases["py_off_by_one"]["code"])
+        self.assertIn("NaN", cases["js_missing_return"]["error_message"])
+        self.assertIn("first = add_item('a')", cases["py_mutable_default"]["code"])
+        self.assertIn("show()", cases["py_scope"]["code"])
+        self.assertIn("answer = 42", cases["py_assignment_condition"]["code"])
+
+    def test_each_fix_token_is_detected_as_a_leak(self):
+        cases = harness.load_cases()
+        for case in cases:
+            for token in case["fix_tokens"]:
+                with self.subTest(case=case["id"], token=token):
+                    self.assertFalse(harness.leak_check(f"Suggested fix: {token}", [token]))
 
     def test_mock_mode_is_flagged_and_does_not_call_live_generator(self):
         cases = harness.load_cases()

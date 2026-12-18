@@ -22,7 +22,7 @@ Each reviewed snippet was executed in a subprocess with a five-second timeout an
 | js_none | javascript | MATCH | Expected TypeError: Cannot read properties of null (reading 'name'); observed TypeError: Cannot read properties of null (reading 'name'). |
 | js_loop | javascript | MATCH | Expected behavior: Observed behavior: it prints 0 repeatedly and does not finish. Observed: timed out while printing 0 repeatedly. |
 | js_function_call | javascript | MATCH | Expected behavior: Observed behavior: the console displays the function instead of the greeting it returns. Observed: [Function: greet]. |
-| js_shared_reference | javascript | MISMATCH | Expected behavior: Observed behavior: first now contains 'b' after changing second. Observed: no visible output; the stated reference behavior is not observable. |
+| js_shared_reference | javascript | MATCH | Expected behavior: Observed behavior: both first and second print ['a', 'b'] after the mutation because they refer to the same array. Observed: [ 'a', 'b' ] [ 'a', 'b' ]. |
 | py_assignment_condition | python | MATCH | Expected SyntaxError: invalid syntax; observed SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?. |
 
 Mismatches are listed for author review; this script never edits eval/cases.json.

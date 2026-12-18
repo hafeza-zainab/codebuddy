@@ -122,9 +122,9 @@ def verify_case(case: dict[str, Any], timeout: int = TIMEOUT_SECONDS) -> dict[st
         matches = "function" in output.casefold() and "greet" in output.casefold()
         observed_text = output.strip() or "no visible output"
     elif case_id == "js_shared_reference":
-        # The snippet changes the shared array but never prints or asserts its value.
-        matches = False
-        observed_text = "no visible output; the stated reference behavior is not observable"
+        printed_arrays = re.findall(r"\[\s*'a',\s*'b'\s*\]", output)
+        matches = len(printed_arrays) == 2
+        observed_text = output.strip() or "no visible output"
     else:
         matches = False
         observed_text = output.strip() or "no visible output"
